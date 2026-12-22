@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: groww-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free # use "starter" to avoid spin-down after 15 idle minutes
+    region: singapore # closest Render region to India
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROWW_TOTP_TOKEN
+        sync: false
+      - key: GROWW_TOTP_SECRET
+        sync: false
+      # A secret path starting with "/", like /mcp-9f8a7b6c5d4e3f2a
+      # Generate your own: echo "/mcp-$(openssl rand -hex 16)"
+      # If left empty, the server is exposed at the guessable path /mcp.
+      - key: MCP_SECRET_PATH
+        sync: false

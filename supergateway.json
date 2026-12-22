@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "groww": {
+      // Groww access tokens expire daily at 06:00 IST (00:30 UTC) and growwmcp
+      // never renews its own, so stop it at 00:35 UTC. The gateway restarts it
+      // and it logs in again on the next tool call.
+      "command": "sh",
+      "args": ["-c", "exec timeout $((86400 - ($(date +%s) - 2100) % 86400)) growmcp"],
+
+      "outputTransport": "streamableHttp",
+      "path": "/", // serve at exactly MCP_SECRET_PATH, not /groww/<path>
+      "path": "/", // serve at exactly MCP_SECRET_PATH, not /groww/<path>
+      "streamableHttpPath": "${MCP_SECRET_PATH:-/mcp}",
+
+      // One warm process shared by every request. By default each request gets
+      // its own (~120 MB and a fresh Groww login), which is too slow and too
+      // large for a 512 MB / 0.1 CPU instance.
+      "processSharing": "all",
+      "minProcesses": 1
+    }
+  }
+}
