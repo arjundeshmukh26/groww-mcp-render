@@ -11,7 +11,7 @@ services:
         sync: false
       - key: GROWW_TOTP_SECRET
         sync: false
-      # Required. "/" plus at least 16 characters, like /mcp-9f8a7b6c5d4e3f2a
+      # Required. "/" plus at least 16 characters, like /mcp-REPLACE-WITH-RANDOM-HEX
       # Generate your own: echo "/mcp-$(openssl rand -hex 16)"
       # The server refuses to start without it.
       - key: MCP_SECRET_PATH

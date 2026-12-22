@@ -48,7 +48,7 @@ Create a custom MCP connector in ChatGPT's settings (this may require developer 
 - **URL:** `https://<your-render-app>.onrender.com<MCP_SECRET_PATH>`
 - **Authentication:** No authentication
 
-For example: `https://groww-mcp.onrender.com/mcp-9f8a7b6c5d4e3f2a`
+For example: `https://groww-mcp.onrender.com/mcp-REPLACE-WITH-RANDOM-HEX`
 
 The path already starts with `/`, so don't add another one.
 
