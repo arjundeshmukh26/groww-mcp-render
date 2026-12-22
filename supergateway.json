@@ -9,7 +9,6 @@
 
       "outputTransport": "streamableHttp",
       "path": "/", // serve at exactly MCP_SECRET_PATH, not /groww/<path>
-      "path": "/", // serve at exactly MCP_SECRET_PATH, not /groww/<path>
       "streamableHttpPath": "${MCP_SECRET_PATH:-/mcp}",
 
       // One warm process shared by every request. By default each request gets
