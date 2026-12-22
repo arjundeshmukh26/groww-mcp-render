@@ -2,7 +2,7 @@
 
 Runs [`growwmcp`](https://github.com/abhijeetmohanan/growwmcp) behind [`supergateway`](https://github.com/supercorp-ai/supergateway) as a remote Streamable HTTP MCP server that ChatGPT can connect to.
 
-> **Treat the full server URL like a password.** Anyone who has it can read your portfolio and call every tool, including `place_order`, `modify_order` and `cancel_order`.
+> **Treat the full server URL like a password.** Anyone who has it can read your portfolio, positions and order history. The server is read-only: `place_order`, `modify_order` and `cancel_order` are not exposed.
 
 ## 1. Get your Groww credentials
 
@@ -21,7 +21,7 @@ You need an active Groww Trading API subscription.
 echo "/mcp-$(openssl rand -hex 16)"
 ```
 
-Keep the output for `MCP_SECRET_PATH`. If you leave that variable empty, the server is exposed at the guessable path `/mcp`.
+Keep the output for `MCP_SECRET_PATH`. It is required: the server refuses to start unless it is `/` followed by at least 16 characters. Length alone does not make it secret, so use the random value.
 
 ## 3. Push to GitHub
 
@@ -54,7 +54,8 @@ The path already starts with `/`, so don't add another one.
 
 ## Limitations
 
-- **Orders need a static IP.** Render's default outbound IPs are shared and can change within a regional range. That is fine for read-only portfolio and market queries, but placing orders requires a static IP whitelisted in Groww, such as a Render dedicated outbound IP. Don't rely on this as a safety lock: the order tools are still exposed.
+- **Read-only.** The tools are limited by the `tools` list in `supergateway.json`. Separately, Groww only accepts orders from a static IP you have registered, which Render's default shared outbound IPs are not; read-only queries work from them.
+- **No sign-in.** ChatGPT offers only OAuth or no authentication, and this setup uses the latter, so the secret URL is the only protection. Render may record the path in its request logs.
 - **The free plan sleeps** after 15 idle minutes. Waking takes about a minute, so the first ChatGPT request may time out. Open `/healthz`, wait about 30 seconds, then retry, or set `plan: starter` in `render.yaml`.
 
 ## Run locally

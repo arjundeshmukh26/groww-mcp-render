@@ -41,6 +41,8 @@ WORKDIR /home/node
 
 EXPOSE 8000
 
-# Transport and secret path are set in supergateway.json. Logging is off by
-# default because "info" writes full responses, including holdings, to the logs.
-CMD ["sh", "-c", "exec supergateway --config /etc/supergateway.json --port \"${PORT:-8000}\" --healthEndpoint /healthz --logLevel \"${LOG_LEVEL:-none}\""]
+# Transport, secret path and the tool allowlist are set in supergateway.json.
+# Refuses to start without a secret path of at least 16 characters after "/".
+# Logging is off by default because "info" writes full responses, including
+# holdings, to the logs.
+CMD ["sh", "-c", "case \"$MCP_SECRET_PATH\" in /????????????????*) ;; *) echo 'MCP_SECRET_PATH must be \"/\" followed by at least 16 characters' >&2; exit 1 ;; esac; exec supergateway --config /etc/supergateway.json --port \"${PORT:-8000}\" --healthEndpoint /healthz --logLevel \"${LOG_LEVEL:-none}\""]

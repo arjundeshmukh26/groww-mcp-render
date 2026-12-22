@@ -9,7 +9,26 @@
 
       "outputTransport": "streamableHttp",
       "path": "/", // serve at exactly MCP_SECRET_PATH, not /groww/<path>
-      "streamableHttpPath": "${MCP_SECRET_PATH:-/mcp}",
+      "streamableHttpPath": "${MCP_SECRET_PATH}",
+
+      // Read-only allowlist. place_order, modify_order and cancel_order are left
+      // out, so they are not listed and calls to them are refused.
+      "tools": [
+        // Portfolio and margin
+        "get_holdings", "get_positions", "get_position_by_symbol",
+        "get_available_margin", "calculate_order_margin",
+        // Order history
+        "get_order_list", "get_order_status", "get_order_detail", "get_trades_for_order",
+        // Market data and instruments
+        "get_quote", "get_ltp", "get_ohlc", "get_historical_candles",
+        "search_instrument_by_groww_symbol", "search_instrument_by_trading_symbol",
+        "search_instrument_by_exchange_token", "search_instruments", "get_all_instruments_summary",
+        // Live feeds
+        "subscribe_ltp", "get_live_ltp", "unsubscribe_ltp", "get_active_subscriptions",
+        "subscribe_market_depth", "get_market_depth",
+        "subscribe_index_value", "get_index_value",
+        "subscribe_order_updates", "subscribe_position_updates"
+      ],
 
       // One warm process shared by every request. By default each request gets
       // its own (~120 MB and a fresh Groww login), which is too slow and too
